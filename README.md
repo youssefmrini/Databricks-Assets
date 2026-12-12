@@ -12,7 +12,7 @@ has its own README describing every file.
 | [`Apache-Iceberg/`](Apache-Iceberg/) | Apache Iceberg V3 demos — lifecycle, Variant on Iceberg, liquid clustering, UniForm V3, row-level concurrency, managed Iceberg tables. |
 | [`Dashboards/`](Dashboards/) | Importable AI/BI (Lakeview) dashboards for account usage, governance, Genie cost, and jobs. |
 | [`SQL/`](SQL/) | Databricks SQL — SQL scripting, warehouse optimization, AI functions, system-table cost/audit analysis, connectors, Genie setup. |
-| [`demo-devrel/`](demo-devrel/) | DevRel video demos built on fictional Nimbus payments data — [`ai-functions-devpulse/`](demo-devrel/ai-functions-devpulse/) (Databricks AI Functions end to end: config, data generator, pipeline) and [`ip-functions-netsentinel/`](demo-devrel/ip-functions-netsentinel/) (Databricks IP functions for API security: data generator and end-to-end demos). |
+| [`demo-devrel/`](demo-devrel/) | DevRel video demos built on fictional Nimbus payments data — [`ai-functions-devpulse/`](demo-devrel/ai-functions-devpulse/) (Databricks AI Functions end to end: config, data generator, pipeline) and [`ip-functions-netsentinel/`](demo-devrel/ip-functions-netsentinel/) (Databricks IP functions for API security: data generator and end-to-end demos), and [`tag-propagation/`](demo-devrel/tag-propagation/) (Unity Catalog ABAC tag propagation quickstart). |
 | [`deprecated/`](deprecated/) | Older assets kept for reference — data engineering, DLT/streaming, ML/MLOps, governance, and miscellaneous demos. |
 
 ## Usage
@@ -27,3 +27,5 @@ has its own README describing every file.
 ---
 
 *Repository: [youssefmrini/Databricks-Assets](https://github.com/youssefmrini/Databricks-Assets)*
+
+*More Databricks deep dives & videos at [nextgenlakehouse.com](https://nextgenlakehouse.com/) and [@nextgenlakehouse](https://www.youtube.com/@nextgenlakehouse).*
