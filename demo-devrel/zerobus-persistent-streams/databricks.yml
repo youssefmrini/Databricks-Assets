@@ -1,0 +1,24 @@
+bundle:
+  name: zerobus-persistent-streams-demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target fake Unity Catalog catalog name
+    default: demo_zerobus_persistent_streams
+  schema:
+    description: Target schema name
+    default: quickstart
+  managed_location:
+    description: Optional MANAGED LOCATION URI for workspaces without default storage (leave blank to use workspace default)
+    default: ""
+  num_events:
+    description: Number of synthetic IoT sensor events to generate
+    default: "25"
+
+targets:
+  dev:
+    mode: development
+    default: true

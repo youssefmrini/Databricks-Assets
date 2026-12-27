@@ -1,0 +1,24 @@
+resources:
+  jobs:
+    zerobus_persistent_streams_demo:
+      name: "[DevRel] Zerobus Persistent Streams (Beta) Showcase"
+      tasks:
+        - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../zerobus_01_data_generator.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              managed_location: ${var.managed_location}
+              num_events: ${var.num_events}
+        - task_key: run_zerobus_showcase
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../Zerobus Persistent Streams.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              table: air_quality
+              sp_app_id: "<sp-application-id>"
+              secret_scope: zerobus
