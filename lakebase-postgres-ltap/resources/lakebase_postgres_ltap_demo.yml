@@ -1,0 +1,32 @@
+resources:
+  jobs:
+    lakebase_postgres_ltap_demo:
+      name: "[DevRel] Lakebase Serverless Postgres LTAP, Streaming Sink & Integrated CDC Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../01_ltap_orders_generator.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: run_showcase
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../Lakebase Postgres LTAP & Streaming Sync.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+    cleanup_demo:
+      name: "[DevRel] Cleanup — Lakebase Serverless Postgres LTAP, Streaming Sink & Integrated CDC Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: drop_demo_assets
+          notebook_task:
+            notebook_path: ../99_cleanup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              drop_schema: "true"

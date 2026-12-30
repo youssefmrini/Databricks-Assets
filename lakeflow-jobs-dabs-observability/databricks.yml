@@ -1,0 +1,18 @@
+bundle:
+  name: lakeflow-jobs-dabs-observability-demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target Unity Catalog catalog name
+    default: youssef_demo
+  schema:
+    description: Target schema name (exact feature name)
+    default: lakeflow_jobs_dabs_observability
+
+targets:
+  dev:
+    mode: development
+    default: true

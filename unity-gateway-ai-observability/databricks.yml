@@ -1,0 +1,18 @@
+bundle:
+  name: unity-gateway-ai-observability-demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target Unity Catalog catalog name
+    default: youssef_demo
+  schema:
+    description: Target schema name (exact feature name)
+    default: unity_gateway_ai_observability
+
+targets:
+  dev:
+    mode: development
+    default: true

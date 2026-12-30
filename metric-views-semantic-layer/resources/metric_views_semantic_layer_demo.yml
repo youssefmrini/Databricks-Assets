@@ -1,0 +1,32 @@
+resources:
+  jobs:
+    metric_views_semantic_layer_demo:
+      name: "[DevRel] Unity Catalog Metric Views & Semantic Layer Parameters Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../01_sales_semantic_data_generator.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: run_showcase
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../Unity Catalog Metric Views Semantic Layer.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+    cleanup_demo:
+      name: "[DevRel] Cleanup — Unity Catalog Metric Views & Semantic Layer Parameters Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: drop_demo_assets
+          notebook_task:
+            notebook_path: ../99_cleanup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              drop_schema: "true"

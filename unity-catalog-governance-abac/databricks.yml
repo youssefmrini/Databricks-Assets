@@ -1,0 +1,18 @@
+bundle:
+  name: unity-catalog-governance-abac-demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target Unity Catalog catalog name
+    default: youssef_demo
+  schema:
+    description: Target schema name (exact feature name)
+    default: unity_catalog_governance_abac
+
+targets:
+  dev:
+    mode: development
+    default: true

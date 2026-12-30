@@ -1,0 +1,18 @@
+bundle:
+  name: ai-functions-sql-demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target Unity Catalog catalog name
+    default: youssef_demo
+  schema:
+    description: Target schema name (exact feature name)
+    default: ai_functions_sql
+
+targets:
+  dev:
+    mode: development
+    default: true

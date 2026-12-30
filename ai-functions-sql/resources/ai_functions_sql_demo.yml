@@ -1,0 +1,32 @@
+resources:
+  jobs:
+    ai_functions_sql_demo:
+      name: "[DevRel] Databricks AI Functions SQL (ai_query, ai_forecast, ai_top_drivers & Cost Tracking)"
+      performance_target: STANDARD
+      tasks:
+        - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../01_ai_functions_data_generator.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: run_showcase
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../Databricks AI Functions in SQL.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+    cleanup_demo:
+      name: "[DevRel] Cleanup — Databricks AI Functions SQL (ai_query, ai_forecast, ai_top_drivers & Cost Tracking)"
+      performance_target: STANDARD
+      tasks:
+        - task_key: drop_demo_assets
+          notebook_task:
+            notebook_path: ../99_cleanup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              drop_schema: "true"
