@@ -6,17 +6,33 @@ Runnable multi-notebook Databricks showcase + **Databricks Asset Bundle (DAB)** 
 
 | File | Purpose |
 |---|---|
-| [`zerobus_01_data_generator.py`](zerobus_01_data_generator.py) | Standalone fake-data generator notebook — creates fake catalog `demo_zerobus_persistent_streams.quickstart`, target Delta tables (`air_quality`, `stream_checkpoints`), and 25 synthetic IoT sensor events (`air_quality_source_events`, zero real PII). |
+| [`zerobus_01_data_generator.py`](zerobus_01_data_generator.py) | Standalone fake-data generator notebook — creates schema `youssef_demo.zerobus_persistent_streams`, target Delta tables (`air_quality`, `stream_checkpoints`), and 25 synthetic IoT sensor events (`air_quality_source_events`, zero real PII). |
 | [`Zerobus Persistent Streams.py`](Zerobus%20Persistent%20Streams.py) | End-to-end feature showcase — Unity Catalog `GRANT` SQL, `sdk.persistent_stream_builder()`, durable `save_stream_id(stream.stream_id)` before record `0`, simulated mid-batch disconnect, `builder.resume(saved_id)` from `resume_watermark + 1`, and Delta duplicate verification (`total_rows == 25`, `duplicate_rows == 0`). |
-| [`databricks.yml`](databricks.yml) & [`resources/zerobus_showcase_job.yml`](resources/zerobus_showcase_job.yml) | Serverless **Databricks Asset Bundle (DAB)** orchestrating `generate_fake_data` → `run_zerobus_showcase` in one command. |
+| [`99_cleanup.py`](99_cleanup.py) | Dedicated cleanup notebook — safely drops all demo Delta tables (`stream_checkpoints`, `air_quality`, `air_quality_source_events`) and removes the feature schema (`DROP SCHEMA IF EXISTS ... CASCADE`). Refuses to drop `default` or system schemas. |
+| [`databricks.yml`](databricks.yml) & [`resources/zerobus_showcase_job.yml`](resources/zerobus_showcase_job.yml) | Serverless **Databricks Asset Bundle (DAB)** orchestrating `generate_fake_data` → `run_zerobus_showcase` plus a 1-command `cleanup_demo` job. |
 
 ## Quickstart with Databricks Asset Bundles (DAB)
 
 ```bash
-databricks bundle validate
-databricks bundle deploy
-databricks bundle run zerobus_persistent_streams_demo
+databricks bundle validate -t dev
+databricks bundle deploy -t dev
+databricks bundle run zerobus_persistent_streams_demo -t dev
 ```
+
+## Cleanup (Drop All Tables & Schema Built by This Demo)
+
+```bash
+databricks bundle run cleanup_demo -t dev
+```
+
+Or run `99_cleanup.py` directly in Databricks with widgets `catalog=youssef_demo`, `schema=zerobus_persistent_streams`, `drop_schema=true`.
+
+## Release Updates (Evergreen Feature Folder)
+
+| Date | Update |
+|---|---|
+| **2026-12-23** | Initial Zerobus Ingest persistent streams (Beta) showcase + fake IoT sensor data generator + DAB. |
+| **2026-12-30** | Added dedicated `99_cleanup.py` + `cleanup_demo` DAB job and aligned default schema to `youssef_demo.zerobus_persistent_streams`. |
 
 On workspaces without default catalog storage, pass `--var="managed_location=s3://<your-bucket>/demo_zerobus_persistent_streams"`.
 

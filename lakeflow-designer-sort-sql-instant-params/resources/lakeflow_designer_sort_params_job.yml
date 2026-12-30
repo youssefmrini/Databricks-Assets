@@ -20,3 +20,15 @@ resources:
               schema: ${var.schema}
               min_order_amount: ${var.min_order_amount}
               region_filter: ${var.region_filter}
+
+    cleanup_demo:
+      name: "[DevRel] Cleanup — Lakeflow Designer Sort & Parameters Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: drop_demo_assets
+          notebook_task:
+            notebook_path: ../99_cleanup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              drop_schema: "true"

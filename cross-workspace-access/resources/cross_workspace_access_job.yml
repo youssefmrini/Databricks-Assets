@@ -19,3 +19,15 @@ resources:
             base_parameters:
               catalog: ${var.catalog}
               schema: ${var.schema}
+
+    cleanup_demo:
+      name: "[DevRel] Cleanup — Cross-Workspace Access Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: drop_demo_assets
+          notebook_task:
+            notebook_path: ../99_cleanup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              drop_schema: "true"
