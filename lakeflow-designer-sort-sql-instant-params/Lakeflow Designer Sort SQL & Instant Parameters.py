@@ -82,3 +82,13 @@ target_tbl = f"`{CATALOG}`.`{SCHEMA}`.curated_sorted_orders"
 expr_sorted_df.write.mode("overwrite").saveAsTable(target_tbl)
 final_cnt = spark.table(target_tbl).count()
 print(f"Materialized {final_cnt} curated rows into {target_tbl}")
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## Key Takeaways
+# MAGIC - **Sort directly on SQL expressions:** Use `ORDER BY length(customer_name) DESC` or `CASE` priority rankings directly inside the Sort operator without creating extra intermediate columns.
+# MAGIC - **Use `All N columns` for deterministic tie-breaking:** Guarantees stable, reproducible ordering across full schemas during pipeline validation and regression testing.
+# MAGIC - **Iterate faster with instant parameters:** Named Spark SQL parameters (`:min_amt`, `:region`) and widgets mirror Lakeflow Designer's instant parameter apply & auto-refresh preview.
+# MAGIC - **Visual design, real governed code:** Every visual pipeline compiles into Unity Catalog-governed Databricks SQL / Spark Declarative Pipelines versioned cleanly in Git.
+# MAGIC - **Cleanup:** Run `databricks bundle run cleanup_demo -t dev` (or execute `99_cleanup.py`) to drop all tables and remove `youssef_demo.lakeflow_designer_sort_sql_instant_params`.

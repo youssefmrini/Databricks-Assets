@@ -131,3 +131,13 @@ example_policy = {
     ],
 }
 print(json.dumps(example_policy, indent=2))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## Key Takeaways
+# MAGIC - **Every cross-workspace serverless call must pass two independent gates:** Source workspace serverless egress control (**Gate 1**) AND destination workspace ingress policy (**Gate 2**).
+# MAGIC - **Allow rules are strictly one-way by numeric workspace ID:** Authorizing `Workspace A -> Workspace B` never implicitly opens `Workspace B -> Workspace A`.
+# MAGIC - **Deny rules win first at ingress:** Pair identity/scope filters with deny-first ingress rules to keep strict perimeter isolation intact.
+# MAGIC - **Audit every denial in Unity Catalog system tables:** Monitor `system.access.inbound_network` and `system.access.outbound_network` for dry-run and enforced denials.
+# MAGIC - **Cleanup:** Run `databricks bundle run cleanup_demo -t dev` (or execute `99_cleanup.py`) to drop all tables and remove `youssef_demo.cross_workspace_access`.
