@@ -166,7 +166,7 @@ display(by_month)
 
 # COMMAND ----------
 
-by_region_product.write.mode("overwrite").saveAsTable(summary_fq)
+by_region_product.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(summary_fq)
 rev_rp = round(sum(r["total_revenue"] for r in by_region_product.collect()), 2)
 rev_mo = round(sum(r["total_revenue"] for r in by_month.collect()), 2)
 assert abs(rev_rp - rev_mo) < 0.01, f"Metric drift detected: {rev_rp} vs {rev_mo}"
