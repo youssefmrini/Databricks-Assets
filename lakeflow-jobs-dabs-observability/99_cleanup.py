@@ -2,7 +2,7 @@
 # DBTITLE 1,99 — Cleanup Demo Tables & Schema (Lakeflow Jobs, Immutable DABs, Triggers & Pipeline Cost Observability)
 # MAGIC %md
 # MAGIC ## 99 — Clean Up Demo Assets (`Lakeflow Jobs, Immutable DABs, Triggers & Pipeline Cost Observability`)
-# MAGIC Drops every Delta/Iceberg table created by this showcase and removes the feature schema cleanly.
+# MAGIC Drops every Delta/Iceberg table & view created by this showcase and removes the feature schema cleanly.
 # MAGIC - **Safety guard:** Refuses to drop protected schemas (`default`, `information_schema`, `system`, `main`, `public`).
 # MAGIC - **Run via DAB:** `databricks bundle run cleanup_demo -t dev`
 
@@ -25,10 +25,7 @@ for name, val in [("catalog", CATALOG), ("schema", SCHEMA)]:
 if SCHEMA.lower() in PROTECTED_SCHEMAS:
     raise ValueError(f"Refusing to clean protected schema: {SCHEMA!r}")
 
-TABLES = [
-    "pipeline_run_events",
-"pipeline_sla_summary"
-]
+TABLES = ['pipeline_sla_summary', 'pipeline_run_events']
 
 for tbl in TABLES:
     fq = f"`{CATALOG}`.`{SCHEMA}`.`{tbl}`"

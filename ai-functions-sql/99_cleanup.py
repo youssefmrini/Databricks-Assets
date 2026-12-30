@@ -2,7 +2,7 @@
 # DBTITLE 1,99 — Cleanup Demo Tables & Schema (Databricks AI Functions SQL (ai_query, ai_forecast, ai_top_drivers & Cost Tracking))
 # MAGIC %md
 # MAGIC ## 99 — Clean Up Demo Assets (`Databricks AI Functions SQL (ai_query, ai_forecast, ai_top_drivers & Cost Tracking)`)
-# MAGIC Drops every Delta table created by this showcase and removes the feature schema cleanly.
+# MAGIC Drops every Delta/Iceberg table & view created by this showcase and removes the feature schema cleanly.
 # MAGIC - **Safety guard:** Refuses to drop protected schemas (`default`, `information_schema`, `system`, `main`, `public`).
 # MAGIC - **Run via DAB:** `databricks bundle run cleanup_demo -t dev`
 
@@ -25,11 +25,7 @@ for name, val in [("catalog", CATALOG), ("schema", SCHEMA)]:
 if SCHEMA.lower() in PROTECTED_SCHEMAS:
     raise ValueError(f"Refusing to clean protected schema: {SCHEMA!r}")
 
-TABLES = [
-    "support_tickets_raw",
-"daily_kpi_timeseries",
-"tickets_enriched_ai"
-]
+TABLES = ['tickets_enriched_ai', 'support_tickets_raw', 'daily_kpi_timeseries']
 
 for tbl in TABLES:
     fq = f"`{CATALOG}`.`{SCHEMA}`.`{tbl}`"

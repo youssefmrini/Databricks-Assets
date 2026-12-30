@@ -2,7 +2,7 @@
 # DBTITLE 1,99 — Cleanup Demo Tables & Schema (Lakebase Serverless Postgres LTAP, Streaming Sink & Integrated CDC Showcase)
 # MAGIC %md
 # MAGIC ## 99 — Clean Up Demo Assets (`Lakebase Serverless Postgres LTAP, Streaming Sink & Integrated CDC Showcase`)
-# MAGIC Drops every Delta/Iceberg table created by this showcase and removes the feature schema cleanly.
+# MAGIC Drops every Delta/Iceberg table & view created by this showcase and removes the feature schema cleanly.
 # MAGIC - **Safety guard:** Refuses to drop protected schemas (`default`, `information_schema`, `system`, `main`, `public`).
 # MAGIC - **Run via DAB:** `databricks bundle run cleanup_demo -t dev`
 
@@ -25,10 +25,7 @@ for name, val in [("catalog", CATALOG), ("schema", SCHEMA)]:
 if SCHEMA.lower() in PROTECTED_SCHEMAS:
     raise ValueError(f"Refusing to clean protected schema: {SCHEMA!r}")
 
-TABLES = [
-    "oltp_orders_snapshot",
-"lakehouse_ltap_analytics"
-]
+TABLES = ['lakehouse_ltap_analytics', 'oltp_orders_snapshot']
 
 for tbl in TABLES:
     fq = f"`{CATALOG}`.`{SCHEMA}`.`{tbl}`"
