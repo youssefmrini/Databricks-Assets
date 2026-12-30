@@ -1,0 +1,22 @@
+resources:
+  jobs:
+    lakeflow_designer_sort_params_demo:
+      name: "[DevRel] Lakeflow Designer Sort SQL & Instant Parameters Showcase"
+      tasks:
+        - task_key: generate_retail_orders_data
+          notebook_task:
+            notebook_path: ../01_retail_orders_data_generator.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              managed_location: ${var.managed_location}
+        - task_key: run_lakeflow_designer_showcase
+          depends_on:
+            - task_key: generate_retail_orders_data
+          notebook_task:
+            notebook_path: ../Lakeflow Designer Sort SQL & Instant Parameters.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              min_order_amount: ${var.min_order_amount}
+              region_filter: ${var.region_filter}

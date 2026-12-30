@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    cross_workspace_access_demo:
+      name: "[DevRel] Cross-Workspace Access for Serverless Workloads Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: generate_network_policy_data
+          notebook_task:
+            notebook_path: ../01_network_policy_data_generator.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              managed_location: ${var.managed_location}
+        - task_key: run_cross_workspace_access_showcase
+          depends_on:
+            - task_key: generate_network_policy_data
+          notebook_task:
+            notebook_path: ../Cross-Workspace Access for Serverless Workloads.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}

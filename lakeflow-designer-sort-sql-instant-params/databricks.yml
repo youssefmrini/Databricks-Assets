@@ -1,0 +1,27 @@
+bundle:
+  name: lakeflow-designer-sort-params-demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target Unity Catalog catalog name
+    default: youssef_demo
+  schema:
+    description: Target schema name (exact feature name)
+    default: lakeflow_designer_sort_sql_instant_params
+  managed_location:
+    description: Optional MANAGED LOCATION URI for workspaces without default storage (leave blank to use workspace default)
+    default: ""
+  min_order_amount:
+    description: Minimum order amount parameter (matches Lakeflow Designer instant parameter update)
+    default: "100"
+  region_filter:
+    description: Target sales region parameter (EMEA, NA, APAC, or ALL)
+    default: "EMEA"
+
+targets:
+  dev:
+    mode: development
+    default: true
