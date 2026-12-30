@@ -54,7 +54,7 @@ dbutils.library.restartPython()
 # -----------------------------------------------------------------------------
 feedback = [
     ("F001", "2026-10-21 08:14", "github_issue", "Tunewave", "python",
-     "After upgrading nextgenlakehouse-python to 3.0.1 every POST /v2/payments call times out after exactly 10 seconds. Worked fine on 2.9.4. Stack trace: NextGenLakehouseTimeoutError: request exceeded 10000ms (code NMB-408). Region eu-west-1. Contact me at lena.fischer@tunewave-dev.example or +1 415 555 0142. Our key sk_live_9f8a7b6c5d4e3f2a1b is attached for repro."),
+     "After upgrading nextgenlakehouse-python to 3.0.1 every POST /v2/payments call times out after exactly 10 seconds. Worked fine on 2.9.4. Stack trace: NextGenLakehouseTimeoutError: request exceeded 10000ms (code NMB-408). Region eu-west-1. Contact me at lena.fischer@tunewave-dev.example or +1 415 555 0142. Our key sk_live_EXAMPLE_NOT_A_REAL_KEY is attached for repro."),
     ("F002", "2026-10-21 09:02", "forum", "StayNest", "node",
      "Depuis la mise à jour vers le SDK Node 3.0.0, nos webhooks arrivent en double. Nous recevons deux fois l'événement payment.succeeded, ce qui crée des remboursements en double pour nos clients. C'est critique pour nous ! Merci de répondre à julien.martin@staynest-eng.example"),
     ("F003", "2026-10-21 10:30", "support_ticket", "Mercado Sol", "java",
