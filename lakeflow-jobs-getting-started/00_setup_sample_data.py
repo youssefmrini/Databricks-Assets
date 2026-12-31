@@ -47,7 +47,7 @@ for i in range(1, 181):
     sku, pname, price = products[i % len(products)]
     qty = (i % 4) + 1
     # Inject 3 intentionally malformed rows (negative amount) in apac to demonstrate If/else quality gating
-    amount = -50.0 if (reg == "apac" and i in (15, 45, 75)) else round(price * qty, 2)
+    amount = -50.0 if (reg == "apac" and i in (14, 44, 74)) else round(price * qty, 2)
     rows.append((
         f"ORD-{10000 + i}",
         reg,

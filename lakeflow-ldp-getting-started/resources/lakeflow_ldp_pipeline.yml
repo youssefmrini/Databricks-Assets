@@ -77,3 +77,39 @@ resources:
             base_parameters:
               catalog: ${var.catalog}
               schema: ${var.schema}
+
+        - task_key: verify_module_06_editor_config
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../06_editor_genie_code_and_configure_pipeline.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_07_unit_testing
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../07_unit_testing_cli_parameters_dab.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_08_merge_router_rewind
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../08_merge_flows_auto_router_and_rewind.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_09_gdpr_watermarks_ext
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../09_gdpr_watermarks_and_external_access.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}

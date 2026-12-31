@@ -101,3 +101,22 @@ resources:
               outcome: "true"
           run_job_task:
             job_id: ${resources.jobs.lakeflow_jobs_escalation_subjob.id}
+
+        - task_key: security_acls_secrets_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../06_security_runas_acls_secrets.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: env_vars_ops_backlog_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../07_env_vars_task_lifecycle_backlog_maintenance.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+              deploy_env: ${bundle.target}
