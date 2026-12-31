@@ -2,7 +2,7 @@
 
 Lakeflow Pipelines (formerly Delta Live Tables, or DLT) is the declarative way to build batch and streaming data pipelines in Python or SQL on the Databricks Data + AI Platform. These older example notebooks ingest CSV files with Auto Loader, apply data quality expectations, query the pipeline event log, and publish tables to more than one catalog and schema.
 
-The notebooks use the original `dlt` Python module and legacy `LIVE` SQL syntax. Code written this way still runs without migration, but Databricks recommends the newer `pyspark.pipelines` names for new Python code.
+The notebooks use the original `dlt` Python module and, in some SQL examples, legacy `LIVE` syntax. Existing `dlt` Python code still works, but Databricks recommends the newer `pyspark.pipelines` names. The `LIVE` virtual schema is deprecated and planned for removal, so avoid it in new SQL pipelines.
 
 | File | Type | Description |
 |------|------|-------------|
@@ -19,3 +19,4 @@ The notebooks use the original `dlt` Python module and legacy `LIVE` SQL syntax.
 - [Spark Declarative Pipelines on Lakeflow](https://docs.databricks.com/aws/en/ldp/)
 - [Lakeflow Pipelines (formerly DLT): what changed](https://docs.databricks.com/aws/en/ldp/concepts/where-is-dlt)
 - [Pipeline event log](https://docs.databricks.com/aws/en/ldp/monitor-event-logs)
+- [LIVE schema (legacy)](https://docs.databricks.com/aws/en/ldp/live-schema)
