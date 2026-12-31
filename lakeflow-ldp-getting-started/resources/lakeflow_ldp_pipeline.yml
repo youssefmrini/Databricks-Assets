@@ -1,0 +1,79 @@
+resources:
+  pipelines:
+    lakeflow_ldp_master_pipeline:
+      name: "[${bundle.target}] Lakeflow LDP — Complete Features Pipeline"
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      configuration:
+        bundle.catalog: ${var.catalog}
+        bundle.schema: ${var.schema}
+      libraries:
+        - file:
+            path: ../transformations/ldp_all_features_pipeline.py
+
+  jobs:
+    lakeflow_ldp_getting_started_runner:
+      name: "[${bundle.target}] Lakeflow LDP — Seed, Run Pipeline & Verify All 5 Modules"
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      tasks:
+        - task_key: seed_sample_data
+          notebook_task:
+            notebook_path: ../00_setup_sample_data.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: run_ldp_pipeline
+          depends_on:
+            - task_key: seed_sample_data
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.lakeflow_ldp_master_pipeline.id}
+            full_refresh: true
+
+        - task_key: verify_module_01_st_mv
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../01_streaming_tables_materialized_views.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_02_auto_cdc
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../02_auto_cdc_scd1_scd2_snapshots.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_03_expectations
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../03_data_quality_expectations_quarantine.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_04_flows_sinks
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../04_append_flows_backfills_and_sinks.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_05_observability
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../05_serverless_event_log_observability.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}

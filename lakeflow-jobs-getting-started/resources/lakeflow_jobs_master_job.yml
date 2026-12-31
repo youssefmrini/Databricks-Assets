@@ -1,0 +1,103 @@
+resources:
+  jobs:
+    lakeflow_jobs_escalation_subjob:
+      name: "[${bundle.target}] Lakeflow Jobs — Modular Escalation Sub-Job"
+      performance_target: STANDARD
+      queue:
+        enabled: true
+      tasks:
+        - task_key: run_gold_and_alerts
+          notebook_task:
+            notebook_path: ../05_modular_orchestration_runjob_sql_dbt.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+    lakeflow_jobs_getting_started_master:
+      name: "[${bundle.target}] Lakeflow Jobs — Complete Features Showcase"
+      performance_target: PERFORMANCE_OPTIMIZED
+      max_concurrent_runs: 2
+      queue:
+        enabled: true
+      schedule:
+        quartz_cron_expression: "0 0 8 * * ?"
+        timezone_id: "Europe/Paris"
+        pause_status: PAUSED
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+        - name: min_order_usd
+          default: "250"
+      notification_settings:
+        no_alert_for_skipped_runs: true
+        no_alert_for_canceled_runs: true
+      tasks:
+        - task_key: setup_sample_data
+          max_retries: 1
+          min_retry_interval_millis: 2000
+          timeout_seconds: 900
+          notification_settings:
+            alert_on_last_attempt: true
+          notebook_task:
+            notebook_path: ../00_setup_sample_data.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: control_flow_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../01_control_flow_ifelse_foreach.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: event_triggers_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../02_event_triggers_file_table_continuous.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: parameters_and_task_values_demo
+          depends_on:
+            - task_key: control_flow_demo
+          notebook_task:
+            notebook_path: ../03_job_parameters_and_task_values.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+              run_id: "{{job.run_id}}"
+              run_date: "{{job.start_time.iso_date}}"
+              min_order_usd: "{{job.parameters.min_order_usd}}"
+
+        - task_key: serverless_observability_demo
+          depends_on:
+            - task_key: control_flow_demo
+            - task_key: event_triggers_demo
+            - task_key: parameters_and_task_values_demo
+          notebook_task:
+            notebook_path: ../04_serverless_compute_queues_observability.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: quality_gate_branch
+          depends_on:
+            - task_key: control_flow_demo
+          condition_task:
+            op: GREATER_THAN
+            left: "{{tasks.control_flow_demo.values.invalid_orders}}"
+            right: "0"
+
+        - task_key: run_escalation_subjob
+          depends_on:
+            - task_key: quality_gate_branch
+              outcome: "true"
+          run_job_task:
+            job_id: ${resources.jobs.lakeflow_jobs_escalation_subjob.id}

@@ -1,0 +1,18 @@
+bundle:
+  name: lakeflow-ldp-getting-started
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target Unity Catalog catalog name
+    default: youssef_demo
+  schema:
+    description: Target Unity Catalog schema name
+    default: lakeflow_ldp_getting_started
+
+targets:
+  dev:
+    mode: development
+    default: true
