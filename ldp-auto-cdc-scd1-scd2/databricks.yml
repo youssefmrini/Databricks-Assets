@@ -1,0 +1,21 @@
+bundle:
+  name: ldp-auto-cdc-scd1-scd2
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: An existing Unity Catalog catalog where you can create a schema
+    default: youssef_demo
+  schema:
+    description: Isolates the source, MERGE comparison, and pipeline-owned CDC tables
+    default: ldp_auto_cdc_scd1_scd2
+
+# No "mode: development": it would prefix the workflow name with [dev <user>].
+targets:
+  dev:
+    default: true
+    workspace:
+      # Use distinct schema names to isolate copies within this deployment path.
+      root_path: ~/.bundle/${bundle.name}/${var.schema}

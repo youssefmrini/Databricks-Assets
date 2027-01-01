@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    auto_cdc:
+      # Pipeline names are unique per workspace, so each copy of the demo adds its schema.
+      name: "Lakeflow Spark Declarative Pipelines AUTO CDC (${var.catalog}.${var.schema})"
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      edition: ADVANCED  # required by serverless pipelines and by expectations
+      libraries:
+        - file:
+            path: ../src/transformations/auto_cdc.sql
