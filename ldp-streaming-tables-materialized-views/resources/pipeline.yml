@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    orders:
+      name: "Shop revenue (${var.schema})"
+      serverless: true
+      edition: ADVANCED
+      continuous: false
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      parameters:
+        landing_path: /Volumes/${var.catalog}/${var.schema}/landing
+      libraries: [{glob: {include: ../src/pipeline/**}}]

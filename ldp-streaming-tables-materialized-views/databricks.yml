@@ -1,0 +1,21 @@
+bundle:
+  name: ldp-streaming-tables-materialized-views
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: An existing Unity Catalog catalog where you can create a schema
+    default: youssef_demo
+  schema:
+    description: Created by the demo, dropped by cleanup
+    default: ldp_streaming_tables_materialized_views
+
+# No "mode: development": it would prefix the workflow name with [dev <user>].
+targets:
+  dev:
+    default: true
+    workspace:
+      # The schema is part of the path, so two copies of the demo never overwrite each other.
+      root_path: ~/.bundle/${bundle.name}/${var.schema}

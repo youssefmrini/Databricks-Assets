@@ -1,0 +1,55 @@
+# No cluster settings: every task runs on serverless compute.
+# disable_auto_optimization stops silent retries, so a flaky step shows up as a failure.
+resources:
+  jobs:
+    demo:
+      name: "Lakeflow Spark Declarative Pipelines Streaming Tables and Materialized Views"
+      description: "Databricks demo: Lakeflow Spark Declarative Pipelines Streaming Tables and Materialized Views. Setup, data, quickstart, deep dive, checks."
+      max_concurrent_runs: 1
+      timeout_seconds: 7200
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+        - name: pipeline_id
+          default: ${resources.pipelines.orders.id}
+      tasks:
+        - task_key: setup
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/00_setup.py
+        - task_key: generate_data
+          depends_on: [{task_key: setup}]
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/01_generate_data.py
+        - task_key: quickstart
+          depends_on: [{task_key: generate_data}]
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/02_quickstart.py
+        - task_key: deep_dive
+          depends_on: [{task_key: quickstart}]
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/03_deep_dive.py
+        - task_key: verify
+          depends_on: [{task_key: deep_dive}]
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/04_verify.py
+
+    cleanup:
+      name: "Lakeflow Spark Declarative Pipelines Streaming Tables and Materialized Views (cleanup)"
+      description: Drops the demo schema, only if this demo created it.
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+      tasks:
+        - task_key: cleanup
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/99_cleanup.py
