@@ -29,3 +29,12 @@ has its own README describing every file.
 *Repository: [youssefmrini/Databricks-Assets](https://github.com/youssefmrini/Databricks-Assets)*
 
 *More Databricks deep dives & videos at [nextgenlakehouse.com](https://nextgenlakehouse.com/) and [@nextgenlakehouse](https://www.youtube.com/@nextgenlakehouse).*
+
+## Repository details
+
+- **GitHub:** `youssefmrini/Databricks-Assets`
+- **Visibility:** Public
+- **Status:** Active collection of notebooks, SQL, and AI/BI dashboards.
+- **Related:**
+  - Open Lakehouse references: https://github.com/youssefmrini/Open-Lakehouse
+  - YouTube companion repo: https://github.com/youssefmrini/nextgenlakehouse
