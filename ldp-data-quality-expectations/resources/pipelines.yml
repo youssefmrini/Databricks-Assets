@@ -1,0 +1,33 @@
+resources:
+  pipelines:
+    quality:
+      name: "Lakeflow Spark Declarative Pipelines Expectations: quality (${var.catalog}.${var.schema})"
+      serverless: true
+      continuous: false
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      event_log:
+        name: quality_events
+        catalog: ${var.catalog}
+        schema: ${var.schema}
+      libraries:
+        - file:
+            path: ../src/pipelines/order_quality.sql
+        - file:
+            path: ../src/pipelines/order_quarantine.py
+    gate:
+      name: "Lakeflow Spark Declarative Pipelines Expectations: gate (${var.catalog}.${var.schema})"
+      serverless: true
+      continuous: false
+      configuration:
+        # Observed live: job and API updates retry even this deterministic violation.
+        pipelines.numUpdateRetryAttempts: "0"
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      event_log:
+        name: gate_events
+        catalog: ${var.catalog}
+        schema: ${var.schema}
+      libraries:
+        - file:
+            path: ../src/pipelines/order_gate.sql
