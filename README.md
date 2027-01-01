@@ -1,8 +1,16 @@
-# Databricks-Assets
+# Databricks Assets
 
-A collection of Databricks notebooks, SQL scripts, and AI/BI dashboards covering
-Delta Lake and Apache Iceberg. Assets are organized into topical folders — each folder
-has its own README describing every file.
+Canonical open-source Databricks notebooks, SQL scripts, AI/BI dashboards, and demos by
+**[Youssef Mrini](https://www.youssefmrini.tech/)**, Senior Developer Advocate at Databricks
+and creator of **[NextGenLakehouse](https://www.nextgenlakehouse.com/)**.
+
+This repository is the code companion for both public hubs:
+
+- Learning hub: [nextgenlakehouse.com](https://www.nextgenlakehouse.com/)
+- Personal DevRel site: [youssefmrini.tech](https://www.youssefmrini.tech/)
+- Source: [github.com/youssefmrini/databricks-assets](https://github.com/youssefmrini/databricks-assets)
+
+Assets are organized into topical folders — each folder has its own README describing every file.
 
 ## Structure
 
@@ -29,7 +37,7 @@ has its own README describing every file.
 
 *Repository: [youssefmrini/databricks-assets](https://github.com/youssefmrini/databricks-assets)*
 
-*More Databricks deep dives & videos at [nextgenlakehouse.com](https://nextgenlakehouse.com/) and [@nextgenlakehouse](https://www.youtube.com/@nextgenlakehouse).*
+*Guides and videos: [nextgenlakehouse.com](https://www.nextgenlakehouse.com/) · [youssefmrini.tech](https://www.youssefmrini.tech/) · [@nextgenlakehouse](https://www.youtube.com/@nextgenlakehouse).*
 
 ## Repository details
 
@@ -37,6 +45,8 @@ has its own README describing every file.
 - **Visibility:** Public
 - **Status:** Active collection of notebooks, SQL, and AI/BI dashboards.
 - **Related:**
+  - NextGenLakehouse: https://www.nextgenlakehouse.com/
+  - Personal site: https://www.youssefmrini.tech/
   - Open Lakehouse references: https://github.com/youssefmrini/open-lakehouse
   - YouTube companion repo: https://github.com/youssefmrini/nextgenlakehouse
   - AI/BI embedding demo: ./embed-dashboard-aibi/
