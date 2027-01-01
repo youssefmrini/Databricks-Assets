@@ -1,0 +1,46 @@
+resources:
+  jobs:
+    lakeflow_jobs_task_values_demo:
+      name: "[DevRel] Lakeflow Jobs 8 MB Task Values Showcase"
+      performance_target: STANDARD
+      max_concurrent_runs: 1
+      environments:
+        - environment_key: serverless_v6
+          spec:
+            environment_version: "6"
+      tasks:
+        - task_key: generate_fake_data
+          environment_key: serverless_v6
+          notebook_task:
+            notebook_path: ../01_task_values_data_generator.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: run_showcase
+          depends_on: [{ task_key: generate_fake_data }]
+          environment_key: serverless_v6
+          notebook_task:
+            notebook_path: ../Lakeflow Jobs 8 MB Task Values.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              job_run_id: "{{job.run_id}}"
+              upstream_batch_id: "{{tasks.generate_fake_data.values.batch_id}}"
+              upstream_manifest_bytes: "{{tasks.generate_fake_data.values.manifest_bytes}}"
+    cleanup_demo:
+      name: "[DevRel] Cleanup — Lakeflow Jobs 8 MB Task Values Showcase"
+      performance_target: STANDARD
+      max_concurrent_runs: 1
+      environments:
+        - environment_key: serverless_v6
+          spec:
+            environment_version: "6"
+      tasks:
+        - task_key: drop_demo_assets
+          environment_key: serverless_v6
+          notebook_task:
+            notebook_path: ../99_cleanup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              drop_schema: "true"

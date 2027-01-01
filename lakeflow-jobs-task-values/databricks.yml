@@ -1,0 +1,17 @@
+bundle:
+  name: lakeflow-jobs-task-values-demo
+
+include: [resources/*.yml]
+
+variables:
+  catalog:
+    description: Existing Unity Catalog catalog for synthetic showcase assets
+    default: youssef_demo
+  schema:
+    description: Dedicated schema; cleanup removes it and all its contents
+    default: lakeflow_jobs_task_values
+
+targets:
+  dev:
+    mode: development
+    default: true
