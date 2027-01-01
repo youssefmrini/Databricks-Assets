@@ -25,6 +25,18 @@ def orders_bronze_st():
     )
 
 
+@dp.table(
+    name="orders_staging_private",
+    comment="Private intermediate staging table (not published to the metastore)",
+    private=True,
+)
+def orders_staging_private():
+    return (
+        spark.readStream.table("orders_bronze_st")
+        .withColumn("staged_at", F.current_timestamp())
+    )
+
+
 @dp.temporary_view(name="orders_enriched_tv")
 def orders_enriched_tv():
     return (
@@ -70,6 +82,7 @@ def orders_silver_quarantine():
     name="orders_gold_by_region_mv",
     comment="Gold Materialized View refreshed incrementally on Serverless compute",
     cluster_by_auto=True,
+    refresh_policy="incremental",
 )
 def orders_gold_by_region_mv():
     return (

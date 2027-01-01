@@ -66,6 +66,62 @@ resources:
             base_parameters:
               catalog: ${var.catalog}
               schema: ${var.schema}
+        - task_key: module_08_external_providers_discounts
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../08_external_providers_uc_secrets_discounts.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: module_09_builtin_custom_guardrails
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../09_builtin_custom_external_guardrails.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: module_10_budgets_chargeback_tags
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../10_budgets_spend_controls_chargeback_tags.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: module_11_inference_tables_insights
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../11_inference_tables_unified_traces_insights.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: module_12_mcp_killswitch_audit
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../12_external_mcp_suspend_killswitch_audit.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: module_13_skills_smart_router
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../13_skills_registry_smart_router_ug_cli.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: module_14_abac_model_access
+          depends_on:
+            - task_key: generate_fake_data
+          notebook_task:
+            notebook_path: ../14_abac_grant_policies_model_services.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
 
     cleanup_demo:
       name: "[DevRel] Cleanup — Unity Gateway Complete Feature Showcase"

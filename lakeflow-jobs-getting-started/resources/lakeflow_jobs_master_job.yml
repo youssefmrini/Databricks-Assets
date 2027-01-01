@@ -120,3 +120,66 @@ resources:
               catalog: "{{job.parameters.catalog}}"
               schema: "{{job.parameters.schema}}"
               deploy_env: ${bundle.target}
+
+        - task_key: multi_triggers_backfill_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../08_multi_triggers_job_completion_backfills.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: health_rules_timeouts_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../09_health_rules_timeouts_retries.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: notifications_routing_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../10_notifications_webhooks_destinations.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: budget_policies_finops_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../11_budget_policies_spend_attribution.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: pyproject_env_session_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../12_pyproject_base_env_session_restore.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: powerbi_jar_alerts_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../13_powerbi_jar_sql_alert_tasks.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+
+        - task_key: genie_code_subset_runs_demo
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../14_genie_code_ai_function_subset_runs.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"

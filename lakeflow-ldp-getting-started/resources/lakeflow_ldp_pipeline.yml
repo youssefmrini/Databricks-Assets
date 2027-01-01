@@ -14,7 +14,7 @@ resources:
 
   jobs:
     lakeflow_ldp_getting_started_runner:
-      name: "[${bundle.target}] Lakeflow LDP — Seed, Run Pipeline & Verify All 5 Modules"
+      name: "[${bundle.target}] Lakeflow LDP — Seed, Run Pipeline & Verify All Modules (01–16)"
       performance_target: PERFORMANCE_OPTIMIZED
       queue:
         enabled: true
@@ -110,6 +110,69 @@ resources:
             - task_key: run_ldp_pipeline
           notebook_task:
             notebook_path: ../09_gdpr_watermarks_and_external_access.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_10_refresh_row_tracking
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../10_incremental_refresh_policies_row_tracking.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_11_realtime_foreach
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../11_realtime_mode_update_flow_foreach_sink.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_12_read_files_sources
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../12_streaming_ingestion_kafka_sqs_read_files.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_13_uc_governance
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../13_uc_governance_private_tables_filters_masks.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_14_clustering_iceberg
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../14_liquid_clustering_override_schema_iceberg.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_15_replace_using
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../15_replace_using_replace_where_depends_on.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+        - task_key: verify_module_16_standalone_migration
+          depends_on:
+            - task_key: run_ldp_pipeline
+          notebook_task:
+            notebook_path: ../16_standalone_serverless_import_checkpoint.py
             base_parameters:
               catalog: ${var.catalog}
               schema: ${var.schema}
