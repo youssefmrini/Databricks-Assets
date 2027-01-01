@@ -1,0 +1,29 @@
+resources:
+  pipelines:
+    orders_flows:
+      name: orders_flows (${var.catalog}.${var.schema})
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      libraries:
+        - file:
+            path: ../src/pipelines/orders_flows.py
+      configuration:
+        demo.schema: ${var.catalog}.${var.schema}
+        demo.regions: us,eu
+        demo.backfill_batches: ""
+        demo.flow_prefix: from
+        demo.allow_reset: "true"
+    orders_union:
+      name: orders_union (${var.catalog}.${var.schema})
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      libraries:
+        - file:
+            path: ../src/pipelines/orders_union.py
+      configuration:
+        demo.schema: ${var.catalog}.${var.schema}
+        demo.regions: us,eu
