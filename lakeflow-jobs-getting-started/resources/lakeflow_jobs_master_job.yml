@@ -16,6 +16,10 @@ resources:
     lakeflow_jobs_getting_started_master:
       name: "[${bundle.target}] Lakeflow Jobs — Complete Features Showcase"
       performance_target: PERFORMANCE_OPTIMIZED
+      environments:
+        - environment_key: serverless_v6
+          spec:
+            environment_version: "6"
       max_concurrent_runs: 2
       queue:
         enabled: true
@@ -65,6 +69,7 @@ resources:
               schema: "{{job.parameters.schema}}"
 
         - task_key: parameters_and_task_values_demo
+          environment_key: serverless_v6
           depends_on:
             - task_key: control_flow_demo
           notebook_task:
@@ -75,6 +80,21 @@ resources:
               run_id: "{{job.run_id}}"
               run_date: "{{job.start_time.iso_date}}"
               min_order_usd: "{{job.parameters.min_order_usd}}"
+              upstream_task_key: "control_flow_demo"
+
+        - task_key: consume_8mb_task_values_demo
+          environment_key: serverless_v6
+          depends_on:
+            - task_key: parameters_and_task_values_demo
+          notebook_task:
+            notebook_path: ../15_large_8mb_task_values_manifests.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              schema: "{{job.parameters.schema}}"
+              upstream_task_key: "parameters_and_task_values_demo"
+              batch_id: "{{tasks.parameters_and_task_values_demo.values.batch_id}}"
+              expected_manifest_bytes: "{{tasks.parameters_and_task_values_demo.values.manifest_bytes}}"
+              expected_sha256: "{{tasks.parameters_and_task_values_demo.values.manifest_sha256}}"
 
         - task_key: serverless_observability_demo
           depends_on:
@@ -183,3 +203,61 @@ resources:
             base_parameters:
               catalog: "{{job.parameters.catalog}}"
               schema: "{{job.parameters.schema}}"
+
+    lakeflow_jobs_8mb_task_values_demo:
+      name: "[${bundle.target}] Lakeflow Jobs — 8 MB Task Values"
+      performance_target: STANDARD
+      max_concurrent_runs: 1
+      environments:
+        - environment_key: serverless_v6
+          spec:
+            environment_version: "6"
+      tasks:
+        - task_key: setup_sample_data
+          environment_key: serverless_v6
+          notebook_task:
+            notebook_path: ../00_setup_sample_data.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              seed_volume: "false"
+
+        - task_key: parameters_and_task_values_demo
+          environment_key: serverless_v6
+          depends_on:
+            - task_key: setup_sample_data
+          notebook_task:
+            notebook_path: ../03_job_parameters_and_task_values.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              run_id: "{{job.run_id}}"
+              run_date: "{{job.start_time.iso_date}}"
+              min_order_usd: "250"
+              upstream_task_key: ""
+
+        - task_key: consume_8mb_task_values_demo
+          environment_key: serverless_v6
+          depends_on:
+            - task_key: parameters_and_task_values_demo
+          notebook_task:
+            notebook_path: ../15_large_8mb_task_values_manifests.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              upstream_task_key: "parameters_and_task_values_demo"
+              batch_id: "{{tasks.parameters_and_task_values_demo.values.batch_id}}"
+              expected_manifest_bytes: "{{tasks.parameters_and_task_values_demo.values.manifest_bytes}}"
+              expected_sha256: "{{tasks.parameters_and_task_values_demo.values.manifest_sha256}}"
+
+    cleanup_demo:
+      name: "[${bundle.target}] Lakeflow Jobs — Cleanup Showcase"
+      performance_target: STANDARD
+      tasks:
+        - task_key: cleanup
+          notebook_task:
+            notebook_path: ../99_cleanup.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              drop_schema: "true"

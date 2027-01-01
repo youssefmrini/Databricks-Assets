@@ -17,14 +17,19 @@ from datetime import datetime, timedelta, timezone
 
 dbutils.widgets.text("catalog", "youssef_demo", "Catalog Name")
 dbutils.widgets.text("schema", "lakeflow_jobs_getting_started", "Schema Name")
+dbutils.widgets.dropdown("seed_volume", "true", ["true", "false"], "Seed Landing UC Volume?")
 CATALOG = dbutils.widgets.get("catalog").strip()
 SCHEMA = dbutils.widgets.get("schema").strip()
+SEED_VOLUME = dbutils.widgets.get("seed_volume").strip()
+if SEED_VOLUME not in {"true", "false"}:
+    raise ValueError(f"Invalid seed_volume: {SEED_VOLUME}; expected true or false")
 for k, v in [("catalog", CATALOG), ("schema", SCHEMA)]:
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", v):
         raise ValueError(f"Invalid SQL identifier for {k}: {v}")
 
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS `{CATALOG}`.`{SCHEMA}`")
-spark.sql(f"CREATE VOLUME IF NOT EXISTS `{CATALOG}`.`{SCHEMA}`.landing_orders")
+if SEED_VOLUME == "true":
+    spark.sql(f"CREATE VOLUME IF NOT EXISTS `{CATALOG}`.`{SCHEMA}`.landing_orders")
 
 # COMMAND ----------
 
@@ -79,18 +84,21 @@ display(spark.sql(f"SELECT region, COUNT(*) AS orders, ROUND(SUM(amount_usd), 2)
 # COMMAND ----------
 
 # DBTITLE 1,Seed Landing Volume with Timestamped JSON Files (For File Arrival Trigger Demo)
-vol_path = f"/Volumes/{CATALOG}/{SCHEMA}/landing_orders"
-batch_1 = [
-    {"order_id": "ORD-20001", "region": "us", "sku": "SKU-101", "product_name": "Serverless Compute Pack", "quantity": 2, "amount_usd": 498.0, "order_status": "PAID", "order_ts": "2026-12-10T09:15:00Z"},
-    {"order_id": "ORD-20002", "region": "eu", "sku": "SKU-202", "product_name": "Lakehouse Analytics Suite", "quantity": 1, "amount_usd": 499.0, "order_status": "PAID", "order_ts": "2026-12-10T09:20:00Z"},
-]
-batch_2 = [
-    {"order_id": "ORD-20003", "region": "apac", "sku": "SKU-303", "product_name": "Real-Time Streaming Tier", "quantity": 3, "amount_usd": 1047.0, "order_status": "PAID", "order_ts": "2026-12-10T10:05:00Z"},
-    {"order_id": "ORD-20004", "region": "us", "sku": "SKU-404", "product_name": "Unity Governance Module", "quantity": 2, "amount_usd": 398.0, "order_status": "PAID", "order_ts": "2026-12-10T10:12:00Z"},
-]
-dbutils.fs.put(f"{vol_path}/orders_batch_001.json", "\n".join(json.dumps(r) for r in batch_1), overwrite=True)
-dbutils.fs.put(f"{vol_path}/orders_batch_002.json", "\n".join(json.dumps(r) for r in batch_2), overwrite=True)
-print(f"Seeded 2 JSON arrival batches into {vol_path}.")
+if SEED_VOLUME == "true":
+    vol_path = f"/Volumes/{CATALOG}/{SCHEMA}/landing_orders"
+    batch_1 = [
+        {"order_id": "ORD-20001", "region": "us", "sku": "SKU-101", "product_name": "Serverless Compute Pack", "quantity": 2, "amount_usd": 498.0, "order_status": "PAID", "order_ts": "2026-12-10T09:15:00Z"},
+        {"order_id": "ORD-20002", "region": "eu", "sku": "SKU-202", "product_name": "Lakehouse Analytics Suite", "quantity": 1, "amount_usd": 499.0, "order_status": "PAID", "order_ts": "2026-12-10T09:20:00Z"},
+    ]
+    batch_2 = [
+        {"order_id": "ORD-20003", "region": "apac", "sku": "SKU-303", "product_name": "Real-Time Streaming Tier", "quantity": 3, "amount_usd": 1047.0, "order_status": "PAID", "order_ts": "2026-12-10T10:05:00Z"},
+        {"order_id": "ORD-20004", "region": "us", "sku": "SKU-404", "product_name": "Unity Governance Module", "quantity": 2, "amount_usd": 398.0, "order_status": "PAID", "order_ts": "2026-12-10T10:12:00Z"},
+    ]
+    dbutils.fs.put(f"{vol_path}/orders_batch_001.json", "\n".join(json.dumps(r) for r in batch_1), overwrite=True)
+    dbutils.fs.put(f"{vol_path}/orders_batch_002.json", "\n".join(json.dumps(r) for r in batch_2), overwrite=True)
+    print(f"Seeded 2 JSON arrival batches into {vol_path}.")
+else:
+    print("Skipped volume seeding for Delta-only demos.")
 
 # COMMAND ----------
 
