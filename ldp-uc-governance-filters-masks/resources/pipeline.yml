@@ -1,0 +1,8 @@
+resources:
+  pipelines:
+    governed:
+      name: "Governed orders (${var.schema})"
+      serverless: true
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      libraries: [{glob: {include: ../src/pipeline/**}}]
