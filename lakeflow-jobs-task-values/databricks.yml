@@ -1,17 +1,21 @@
 bundle:
-  name: lakeflow-jobs-task-values-demo
+  name: lakeflow-jobs-task-values
 
-include: [resources/*.yml]
+include:
+  - resources/*.yml
 
 variables:
   catalog:
-    description: Existing Unity Catalog catalog for synthetic showcase assets
+    description: An existing Unity Catalog catalog where you can create a schema
     default: youssef_demo
   schema:
-    description: Dedicated schema; cleanup removes it and all its contents
+    description: Created by the demo, dropped by cleanup
     default: lakeflow_jobs_task_values
 
+# No "mode: development": it would prefix the workflow name with [dev <user>].
 targets:
   dev:
-    mode: development
     default: true
+    workspace:
+      # The schema is part of the path, so two copies of the demo never overwrite each other.
+      root_path: ~/.bundle/${bundle.name}/${var.schema}

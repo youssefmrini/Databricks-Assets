@@ -1,0 +1,65 @@
+# Every task runs on serverless environment version 6 (8 MB task value limit).
+# disable_auto_optimization stops silent retries, so a flaky step shows up as a failure.
+resources:
+  jobs:
+    demo:
+      name: "Lakeflow Jobs task values"
+      description: "Databricks demo: Lakeflow Jobs task values. Setup, data, quickstart, deep dive, checks."
+      environments:
+        - environment_key: serverless_v6
+          spec:
+            environment_version: "6"
+      parameters: &params
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+      tasks:
+        - task_key: setup
+          environment_key: serverless_v6
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/00_setup.py
+        - task_key: generate_data
+          depends_on: [{task_key: setup}]
+          environment_key: serverless_v6
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/01_generate_data.py
+        - task_key: quickstart
+          depends_on: [{task_key: generate_data}]
+          environment_key: serverless_v6
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/02_quickstart.py
+        - task_key: deep_dive
+          depends_on: [{task_key: quickstart}]
+          environment_key: serverless_v6
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/03_deep_dive.py
+            base_parameters:
+              summary_param: "{{tasks.quickstart.values.manifest_summary}}"
+        - task_key: verify
+          depends_on: [{task_key: deep_dive}]
+          environment_key: serverless_v6
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/04_verify.py
+            base_parameters:
+              summary_param: "{{tasks.quickstart.values.manifest_summary}}"
+
+    cleanup:
+      name: "Lakeflow Jobs task values (cleanup)"
+      description: Drops the demo schema, only if this demo created it.
+      environments:
+        - environment_key: serverless_v6
+          spec:
+            environment_version: "6"
+      parameters: *params
+      tasks:
+        - task_key: cleanup
+          environment_key: serverless_v6
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/99_cleanup.py
