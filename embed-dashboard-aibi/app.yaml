@@ -1,0 +1,12 @@
+# Same env as dashboard_embed; used when deploying this app
+env:
+  - name: OAUTH_SECRET
+    value: ""
+  - name: OAUTH_CLIENT_ID
+    value: ""
+  - name: INSTANCE_URL
+    value: ""
+  - name: WORKSPACE_ID
+    value: ""
+  - name: DASHBOARD_ID
+    value: ""
